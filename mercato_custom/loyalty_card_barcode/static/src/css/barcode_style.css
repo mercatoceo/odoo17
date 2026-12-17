@@ -1,0 +1,123 @@
+/* Loyalty Card Barcode Styles */
+
+.o_loyalty_barcode_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.o_loyalty_barcode_widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.o_barcode_image_container {
+    background: white;
+    padding: 15px;
+    border: 2px dashed #007bff;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.o_barcode_svg {
+    max-width: 300px;
+    height: 80px;
+}
+
+.o_barcode_text {
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    color: #212529;
+    background: #f8f9fa;
+    padding: 5px 15px;
+    border-radius: 4px;
+}
+
+.o_barcode_label {
+    font-size: 12px;
+    color: #6c757d;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+/* Barcode in tree view */
+.o_list_view .o_data_cell .o_field_barcode_display {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #007bff;
+}
+
+/* Barcode badge style */
+.o_field_widget.o_field_badge .o_badge {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+    font-size: 14px;
+    padding: 8px 12px;
+    background-color: #e7f1ff;
+    color: #004085;
+    border: 1px solid #b8daff;
+}
+
+/* Regenerate button style */
+.o_form_view button[name="regenerate_barcode"] {
+    margin-left: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .o_barcode_svg {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .o_barcode_text {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Animation for barcode generation */
+@keyframes barcodeGenerate {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.o_barcode_generating {
+    animation: barcodeGenerate 0.3s ease-in-out;
+}
+
+/* Hover effects */
+.o_loyalty_barcode_container:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Print styles */
+@media print {
+    .o_loyalty_barcode_container {
+        border: none;
+        box-shadow: none;
+        page-break-inside: avoid;
+    }
+
+    .o_barcode_text {
+        background: none;
+        border: 1px solid #000;
+    }
+}

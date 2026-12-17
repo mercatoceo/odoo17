@@ -1,0 +1,50 @@
+<odoo>
+    <data>
+        <record id="whatsapp_follow_up_wizard_form" model="ir.ui.view">
+            <field name="name">whatsapp.follow.up.wizard.form</field>
+            <field name="model">whatsapp.follow.up.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Follow Up Customer">
+                    <group>
+                        <field name="wa_template_id" readonly="1" force_save="1" options="{'no_open': True}"/>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                        <field name="mobile_number"/>
+                    </group>
+                    <footer>
+                        <button name="send_follow_up_message" string="Send" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_whatsapp_follow_up" model="ir.actions.server">
+            <field name="name">Follow Up Customer</field>
+            <field name="model_id" ref="whatsapp.model_whatsapp_message"/>
+            <field name="binding_model_id" ref="whatsapp.model_whatsapp_message"/>
+            <field name="state">code</field>
+            <field name="code">
+if records:
+    partner_ids = records.mapped('create_uid').mapped('partner_id')
+    mobile_numbers = list(set(records.mapped('mobile_number')))
+    mobile_numbers = [num for num in mobile_numbers if num]
+
+    template_id = env['ir.config_parameter'].sudo().get_param('eco_pos_chatbot_wa_integration.follow_up_template_id')
+
+    if partner_ids:
+        action = {
+            'type': 'ir.actions.act_window',
+            'name': 'Follow Up Customer',
+            'res_model': 'whatsapp.follow.up.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_partner_ids': [(6, 0, partner_ids.ids)],
+                'default_mobile_number': ", ".join(mobile_numbers),
+                'default_wa_template_id': int(template_id) if template_id else False,
+            }
+        }
+            </field>
+        </record>
+    </data>
+</odoo>

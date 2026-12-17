@@ -1,0 +1,34 @@
+<odoo>
+    <data>
+        <record id="view_account_move_form_inherited" model="ir.ui.view">
+            <field name="name">account.move.form.view.inherited</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="change_analytic_distribution" invisible="0"/>
+                </xpath>
+                <xpath expr="//field[@name='line_ids']/tree/field[@name='analytic_distribution']"
+                       position="replace">
+                    <field name="analytic_distribution" widget="analytic_distribution"
+                           groups="analytic.group_analytic_accounting" optional="show"
+                           required="parent.change_analytic_distribution == False"
+                           options="{'product_field': 'product_id', 'account_field': 'account_id', 'amount_field': 'price_subtotal'}"
+                           business_domain_compute="parent.move_type in ['out_invoice', 'out_refund', 'out_receipt'] and 'invoice' or parent.move_type in ['in_invoice', 'in_refund', 'in_receipt'] and 'bill' or 'general'"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="account_invoice_filter_inherited_view" model="ir.ui.view">
+            <field name="name">account.invoice.filter.inherited.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position='after'>
+                    <field name="partner_mobile"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

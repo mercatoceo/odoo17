@@ -1,0 +1,15 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="pos_loyality_second_order_form">
+            <field name="name">loyalty.program.form.inherit.loyalty.second</field>
+            <field name="model">loyalty.program</field>
+            <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='applies_on'][2]" position="attributes">
+                        <attribute name="force_save">0</attribute>
+                        <attribute name="readonly">program_type != 'loyalty'</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

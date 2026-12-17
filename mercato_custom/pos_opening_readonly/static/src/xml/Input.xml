@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="point_of_sale.Inputs" t-inherit="point_of_sale.input" t-inherit-mode="extension">
+            <xpath expr="//i[@t-if='getValue()']" position="replace">
+                <t t-if="props.isReadonly==false">
+                    <i t-if="getValue()" class="fa fa-times mx-2" t-on-click="() => this.setValue('')"/>
+                </t>
+            </xpath>
+
+            <xpath expr="//input" position="replace">
+                <t t-if="props.isReadonly==true">
+                    <input class="border-0 mx-2" type="text" style="min-width: 60px;"
+                        t-on-focus="ev=>ev.target.select()"
+                        t-att-placeholder="props.placeholder"
+                        t-ref="input"
+                        t-att-value="getValue()"
+                        readonly="readonly"
+                        t-on-input="(event) => this.setValue(event.target.value)" />
+                </t>
+                <t t-else="">
+                    <input class="border-0 mx-2" type="text" style="min-width: 60px;"
+                        t-on-focus="ev=>ev.target.select()"
+                        t-att-placeholder="props.placeholder"
+                        t-ref="input"
+                        t-att-value="getValue()"
+                        t-on-input="(event) => this.setValue(event.target.value)" />
+
+                </t>
+            </xpath>
+    </t>
+
+</templates>

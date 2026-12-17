@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Barcode Widget Template -->
+    <t t-name="loyalty_card_barcode.BarcodeWidget">
+        <div class="o_loyalty_barcode_widget">
+            <div class="o_barcode_label">LOYALTY CARD BARCODE</div>
+
+            <!-- Barcode Visual -->
+            <div class="o_barcode_image_container"
+                 t-att-class="{'o_barcode_generating': state.isGenerating}">
+                <t t-if="state.barcodeValue">
+                    <!-- Simple barcode visualization using CSS -->
+                    <div class="o_barcode_visual">
+                        <t t-foreach="[...Array(12)]" t-as="index" t-key="index">
+                            <span class="o_barcode_bar"
+                                  t-att-style="`
+                                      height: ${40 + (index * 3) % 20}px;
+                                      width: ${index % 3 === 0 ? '3px' : '2px'};
+                                      background: black;
+                                      display: inline-block;
+                                      margin: 0 1px;
+                                  `"/>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="text-muted">No barcode generated</div>
+                </t>
+            </div>
+
+            <!-- Barcode Text Display -->
+            <div class="o_barcode_text" t-if="state.barcodeValue">
+                <t t-esc="barcodeDisplay"/>
+            </div>
+
+            <!-- Actions (if not readonly) -->
+            <div class="o_barcode_actions mt-2" t-if="!props.readonly">
+                <button class="btn btn-sm btn-secondary"
+                        t-on-click="regenerateBarcode"
+                        t-att-disabled="state.isGenerating">
+                    <i class="fa fa-refresh"/> Regenerate
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <!-- Barcode Field Template -->
+    <t t-name="loyalty_card_barcode.BarcodeField">
+        <div class="o_field_barcode_display">
+            <div class="d-flex align-items-center">
+                <!-- Barcode Visualization -->
+                <div class="o_barcode_mini_visual me-3">
+                    <t t-foreach="barcodeLines.slice(0, 8)" t-as="line" t-key="line.id">
+                        <span class="o_barcode_line"
+                              t-att-class="line.pattern"
+                              t-att-style="`
+                                  height: ${line.height}px;
+                                  width: ${line.pattern === 'thick' ? '3px' : '1px'};
+                                  background: #333;
+                                  display: inline-block;
+                                  margin: 0 1px;
+                                  vertical-align: middle;
+                              `"/>
+                    </t>
+                </div>
+
+                <!-- Barcode Value -->
+                <div class="o_barcode_value flex-grow-1">
+                    <span class="o_barcode_formatted text-monospace fw-bold">
+                        <t t-esc="formattedBarcode"/>
+                    </span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="o_barcode_field_actions">
+                    <button class="btn btn-link btn-sm p-0 me-2"
+                            t-on-click="copyToClipboard"
+                            title="Copy barcode">
+                        <i class="fa fa-copy"/>
+                    </button>
+                    <button class="btn btn-link btn-sm p-0"
+                            t-on-click="startScanning"
+                            t-att-class="{'text-primary': state.isScanning}"
+                            title="Scan barcode">
+                        <i class="fa fa-barcode"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scanning Indicator -->
+            <div t-if="state.isScanning" class="mt-2">
+                <div class="alert alert-info p-2">
+                    <i class="fa fa-spinner fa-spin"/> Scanning... (Demo Mode)
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

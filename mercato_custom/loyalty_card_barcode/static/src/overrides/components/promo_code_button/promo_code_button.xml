@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Override the PromoCodeButton template to add visibility condition -->
+    <t t-name="loyalty_card_barcode.PromoCodeButton" t-inherit="pos_loyalty.PromoCodeButton" t-inherit-mode="extension">
+        <!-- Add condition to the button to hide it if no card is scanned -->
+        <xpath expr="//button" position="attributes">
+            <attribute name="t-if">pos.get_order() and pos.get_order().loyaltyCardScanned</attribute>
+        </xpath>
+    </t>
+</templates>

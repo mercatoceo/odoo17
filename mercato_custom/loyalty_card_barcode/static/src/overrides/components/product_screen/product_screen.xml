@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="loyalty_card_barcode.ProductScreen" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <!-- Add barcode input field above the order widget -->
+        <xpath expr="//OrderWidget" position="before">
+            <div class="loyalty-card-barcode-section bg-100 p-3 mb-2 rounded shadow-sm">
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Barcode Icon -->
+                    <i class="fa fa-barcode fa-2x text-primary"/>
+                    
+                    <!-- Input Field -->
+                    <div class="flex-grow-1">
+                        <div class="input-group">
+                            <input type="text" 
+                                   class="form-control loyalty-barcode-input" 
+                                   placeholder="Scan or enter loyalty card barcode..."
+                                   t-on-keyup="onBarcodeInput"
+                                   t-ref="loyaltyBarcodeInput"/>
+                            <button class="btn btn-primary" 
+                                    type="button"
+                                    t-on-click="onSearchBarcode">
+                                <i class="fa fa-search"/> Search
+                            </button>
+                            <button class="btn btn-info" 
+                                    type="button"
+                                    t-on-click="onChangePoints"
+                                    t-att-disabled="!state.loyaltyCardInfo">
+                                <i class="fa fa-edit"/> Change Points
+                            </button>
+                            <button class="btn btn-secondary" 
+                                    type="button"
+                                    t-on-click="onClearBarcode">
+                                <i class="fa fa-times"/> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Status Messages -->
+                <div t-if="state.barcodeStatus" 
+                     class="mt-2 alert"
+                     t-att-class="{
+                         'alert-success': state.barcodeStatus === 'success',
+                         'alert-danger': state.barcodeStatus === 'error',
+                         'alert-info': state.barcodeStatus === 'searching'
+                     }">
+                    <t t-if="state.barcodeStatus === 'success'">
+                        <i class="fa fa-check-circle"/> Card found: 
+                        <strong t-esc="state.loyaltyCardInfo?.partner_name"/> - 
+                        <span t-esc="state.loyaltyCardInfo?.points"/> points
+                    </t>
+                    <t t-if="state.barcodeStatus === 'error'">
+                        <i class="fa fa-exclamation-circle"/> <t t-esc="state.barcodeMessage"/>
+                    </t>
+                    <t t-if="state.barcodeStatus === 'searching'">
+                        <i class="fa fa-spinner fa-spin"/> Searching for card...
+                    </t>
+                </div>
+                
+                <!-- Card Details (shown when card is found) -->
+                <div t-if="state.loyaltyCardInfo" class="mt-2 p-2 bg-white rounded">
+                    <div class="row">
+                        <div class="col-6">
+                            <small class="text-muted">Program:</small>
+                            <div class="fw-bold" t-esc="state.loyaltyCardInfo.program_name"/>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Card Code:</small>
+                            <div class="fw-bold" t-esc="state.loyaltyCardInfo.code"/>
+                        </div>
+                    </div>
+                    <t t-if="state.loyaltyCardInfo.expiration_date">
+                        <div class="mt-2">
+                            <small class="text-muted">Expiration:</small>
+                            <div t-esc="state.loyaltyCardInfo.expiration_date"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_stock_internal_transfer" model="ir.actions.report">
+        <field name="name">Internal Transfer</field>
+        <field name="model">stock.internal.transfer</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgeede_internal_transfer.report_stock_internal_transfer</field>
+        <field name="report_file">sgeede_internal_transfer.report_stock_internal_transfer</field>
+        <field name="binding_model_id" ref="model_stock_internal_transfer"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_stock_internal_transfer">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <main class="page">
+                        <h2>Internal Transfer:
+                            <span t-esc="o.name"/>
+                        </h2>
+
+                        <div>
+                            <strong>Date:</strong>
+                            <span t-esc="o.date"/>
+                            <br/>
+                            <strong>Source Warehouse:</strong>
+                            <t t-if="o.source_warehouse_id and o.source_warehouse_id.sudo().exists()">
+                                <span t-esc="o.source_warehouse_id.sudo().display_name"/>
+                            </t>
+                            <t t-else="">
+                                <span>-</span>
+                            </t>
+                            <br/>
+
+                            <strong>Source Location:</strong>
+                            <span t-esc="o.c_source_location_id.display_name"/>
+                            <br/>
+
+                            <strong>Destination Warehouse:</strong>
+                            <t t-if="o.dest_warehouse_id and o.dest_warehouse_id.sudo().exists()">
+                                <span t-esc="o.dest_warehouse_id.sudo().display_name"/>
+                            </t>
+                            <t t-else="">
+                                <span>-</span>
+                            </t>
+                            <br/>
+
+                            <strong>Destination Location:</strong>
+                            <span t-esc="o.c_dest_location_id.display_name"/>
+                            <br/>
+                            <strong>Status:</strong>
+                            <span t-esc="o.state"/>
+                        </div>
+
+                        <table class="table table-sm o_main_table" style="margin-top: 12px;">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Barcode</th>
+                                    <th class="text-end">Sales Price</th>
+                                    <th class="text-end">Qty</th>
+                                    <th>UoM</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="l">
+                                    <td>
+                                        <span t-esc="l.product_id.display_name"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="l.product_default_code"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-esc="l.sale_price"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-esc="l.product_qty"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="l.product_uom_id.name"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </main>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

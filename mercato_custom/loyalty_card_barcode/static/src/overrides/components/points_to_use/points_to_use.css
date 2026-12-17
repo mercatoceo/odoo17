@@ -1,0 +1,458 @@
+/* Points to Use Component Styles */
+
+/* Popup Wrapper - Overlay */
+.points-to-use-wrapper {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 50px;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Main Container - The actual popup */
+.points-to-use-container {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 2px solid #17a2b8;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    width: 450px;
+    max-width: 90%;
+    animation: slideInLeft 0.4s ease;
+    position: relative;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.points-input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Header with available points */
+.points-info {
+    text-align: center;
+    padding: 15px;
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    border-radius: 10px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.available-points {
+    font-size: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.available-points i {
+    font-size: 24px;
+    color: #ffc107;
+}
+
+.available-points strong {
+    color: #fff;
+    font-size: 28px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Input Group - Main Focus Area */
+.points-input-group {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #e3f2fd;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.points-label {
+    display: block;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.points-input {
+    width: 100%;
+    height: 50px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    border: 3px solid #17a2b8;
+    border-radius: 8px;
+    background: #f0f9ff;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.points-input:focus {
+    outline: none;
+    border-color: #138496;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(23, 162, 184, 0.15);
+    transform: scale(1.02);
+}
+
+/* Action Buttons Container */
+.points-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 0;
+}
+
+.apply-points-btn,
+.use-all-btn,
+.clear-btn,
+.close-btn {
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Apply Points - Primary Action */
+.apply-points-btn {
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+    color: white;
+    grid-column: span 2;
+}
+
+.apply-points-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.apply-points-btn:disabled {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.apply-points-btn i {
+    font-size: 18px;
+}
+
+/* Use All Button */
+.use-all-btn {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+}
+
+.use-all-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0056b3 0%, #004094 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+.use-all-btn:disabled {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Clear Button */
+.clear-btn {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: white;
+}
+
+.clear-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #5a6268 0%, #495057 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+}
+
+/* Close Button - Positioned Absolutely */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.close-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+.close-btn i {
+    margin: 0;
+}
+
+/* Points Summary Section */
+.points-summary {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border: 2px solid #ffc107;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-label {
+    color: #856404;
+    font-weight: 600;
+}
+
+.summary-value {
+    font-weight: bold;
+    color: #856404;
+    font-size: 18px;
+}
+
+.summary-value.text-success {
+    color: #28a745;
+    font-size: 20px;
+    text-shadow: 0 1px 2px rgba(40, 167, 69, 0.2);
+}
+
+/* Applied Points Status */
+.applied-points-status {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 2px solid #28a745;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.2);
+}
+
+.applied-points-status i {
+    font-size: 20px;
+    color: #28a745;
+}
+
+.applied-points-status span {
+    font-size: 16px;
+    color: #155724;
+    font-weight: 600;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* IMPORTANT: Force visibility when state is true */
+.points-to-use-wrapper[style*="display: none"] {
+    display: flex !important;
+}
+
+/* Ensure popup is always on top */
+.points-to-use-wrapper {
+    pointer-events: auto !important;
+}
+
+.points-to-use-container {
+    pointer-events: auto !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .points-to-use-wrapper {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .points-to-use-container {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .points-input {
+        font-size: 20px;
+        height: 45px;
+    }
+    
+    .points-actions {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .apply-points-btn {
+        grid-column: span 1;
+    }
+    
+    .points-info {
+        padding: 12px;
+    }
+    
+    .available-points {
+        font-size: 18px;
+    }
+    
+    .available-points strong {
+        font-size: 24px;
+    }
+}
+
+/* Animation for points change */
+@keyframes pointsUpdate {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+        color: #007bff;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.points-input:not(:focus):not(:hover) {
+    animation: pointsUpdate 0.3s ease-out;
+}
+
+/* Product Screen Integration */
+.product-screen .control-buttons-section {
+    position: relative;
+}
+
+.product-screen .points-to-use-wrapper {
+    position: absolute;
+    bottom: 60px;
+    left: 10px;
+    right: 10px;
+    z-index: 100;
+}
+
+/* CRITICAL: Ensure popup visibility */
+.points-to-use-wrapper {
+    display: none;
+}
+
+.points-to-use-wrapper[data-visible="true"] {
+    display: flex !important;
+}
+
+/* Override any POS styles that might hide the popup */
+.pos .points-to-use-wrapper[data-visible="true"],
+.pos-content .points-to-use-wrapper[data-visible="true"],
+.product-screen .points-to-use-wrapper[data-visible="true"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .points-to-use-wrapper {
+        background: rgba(0, 0, 0, 0.8);
+    }
+    
+    .points-to-use-container {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        border-color: #17a2b8;
+    }
+    
+    .points-info {
+        background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    }
+    
+    .points-input-group {
+        background: #495057;
+        border-color: #6c757d;
+    }
+    
+    .available-points,
+    .points-label {
+        color: #f8f9fa;
+    }
+    
+    .points-input {
+        background: #343a40;
+        color: #f8f9fa;
+        border-color: #17a2b8;
+    }
+    
+    .points-summary {
+        background: linear-gradient(135deg, #3d3d3d 0%, #495057 100%);
+        border-color: #ffc107;
+    }
+    
+    .summary-label,
+    .summary-value {
+        color: #f8f9fa;
+    }
+    
+    .close-btn {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    }
+}

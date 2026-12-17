@@ -1,0 +1,284 @@
+/* Loyalty Card Barcode Input Section Styles */
+
+.loyalty-card-barcode-section {
+    border: 2px solid #e3e9ef;
+    transition: all 0.3s ease;
+}
+
+.loyalty-card-barcode-section:hover {
+    border-color: #007bff;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+}
+
+.loyalty-barcode-input {
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+    padding: 10px 15px;
+    border: 2px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.loyalty-barcode-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.loyalty-barcode-input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Status Alert Styles */
+.loyalty-card-barcode-section .alert {
+    padding: 8px 12px;
+    margin-bottom: 0;
+    border-radius: 4px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card Info Display */
+.loyalty-card-barcode-section .card-info {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 10px;
+    background: #f8f9fa;
+}
+
+/* Button Styles */
+.loyalty-card-barcode-section .btn {
+    min-width: 80px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.loyalty-card-barcode-section .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Change Points Button - Special Styles */
+.loyalty-card-barcode-section .btn-info {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+}
+
+.loyalty-card-barcode-section .btn-info:not([disabled]):hover {
+    background-color: #138496;
+    border-color: #117a8b;
+    animation: pulseGlow 1s ease-in-out;
+}
+
+.loyalty-card-barcode-section .btn-info:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+/* Pulse glow effect for Change Points button when enabled */
+.loyalty-card-barcode-section .btn-info:not([disabled]) {
+    animation: subtlePulse 2s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(23, 162, 184, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 8px 2px rgba(23, 162, 184, 0.6);
+    }
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(23, 162, 184, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(23, 162, 184, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(23, 162, 184, 0);
+    }
+}
+
+/* Icon Animations */
+.loyalty-card-barcode-section .fa-barcode {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.fa-spinner.fa-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Hide loyalty points section by default */
+.loyalty-points-title {
+    display: none !important;
+}
+
+.loyalty-points-title ~ div {
+    display: none !important;
+}
+
+/* Parent container that holds loyalty points */
+.loyalty-points-title:parent,
+.bg-200:has(.loyalty-points-title) {
+    display: none !important;
+}
+
+/* Show loyalty points only when card is scanned */
+body.loyalty-card-scanned .loyalty-points-title {
+    display: block !important;
+}
+
+body.loyalty-card-scanned .loyalty-points-title ~ div {
+    display: flex !important;
+}
+
+body.loyalty-card-scanned .bg-200:has(.loyalty-points-title) {
+    display: flex !important;
+}
+
+/* More specific selectors for hiding/showing */
+.order-details .bg-200 {
+    display: none !important;
+}
+
+body.loyalty-card-scanned .order-details .bg-200 {
+    display: flex !important;
+}
+
+/* Target the specific loyalty points container */
+div[class*="border-top"][class*="mt-auto"][class*="bg-200"] {
+    display: none !important;
+}
+
+body.loyalty-card-scanned div[class*="border-top"][class*="mt-auto"][class*="bg-200"] {
+    display: flex !important;
+}
+
+/* Hide Reward and Promo Code buttons by default */
+.control-buttons .control-button:has(.fa-star),
+.control-buttons .control-button:has(.fa-tag) {
+    display: none !important;
+}
+
+/* Show buttons when loyalty card is scanned */
+body.loyalty-card-scanned .control-buttons .control-button:has(.fa-star),
+body.loyalty-card-scanned .control-buttons .control-button:has(.fa-tag) {
+    display: flex !important;
+}
+
+/* Alternative selector for buttons */
+button:contains("Reward"),
+button:contains("Promo") {
+    display: none !important;
+}
+
+body.loyalty-card-scanned button:contains("Reward"),
+body.loyalty-card-scanned button:contains("Promo") {
+    display: inline-flex !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .loyalty-card-barcode-section {
+        padding: 10px !important;
+    }
+    
+    .loyalty-barcode-input {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+    
+    .loyalty-card-barcode-section .btn {
+        min-width: auto;
+        padding: 6px 10px;
+    }
+}
+
+/* Dark Mode Support (if POS has dark mode) */
+.pos-dark-theme .loyalty-card-barcode-section {
+    background-color: #2c3e50;
+    border-color: #34495e;
+}
+
+.pos-dark-theme .loyalty-barcode-input {
+    background-color: #34495e;
+    color: #ecf0f1;
+    border-color: #4a5f7a;
+}
+
+.pos-dark-theme .loyalty-barcode-input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+/* Success/Error State Animations */
+.loyalty-card-barcode-section.success {
+    animation: successPulse 0.5s ease;
+}
+
+@keyframes successPulse {
+    0% {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+    }
+    100% {
+        border-color: #e3e9ef;
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+    }
+}
+
+.loyalty-card-barcode-section.error {
+    animation: errorShake 0.5s ease;
+}
+
+@keyframes errorShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-2px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(2px);
+    }
+}

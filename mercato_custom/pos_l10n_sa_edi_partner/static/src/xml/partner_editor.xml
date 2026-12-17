@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_l10n_sa_edi_partner.PartnerDetailsEdit" t-inherit="point_of_sale.PartnerDetailsEdit" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('partner-details-box')]" position="inside">
+            <div class="partner-detail col">
+                <label class="form-label label" for="l10n_sa_edi_building_number">Building Number</label>
+                <input class="detail form-control" id="l10n_sa_edi_building_number" name="l10n_sa_edi_building_number"
+                       t-model="changes.l10n_sa_edi_building_number" placeholder="Building Number"
+                       t-att="{'disabled': isFieldCommercialAndPartnerIsChild('l10n_sa_edi_building_number')}"
+                       t-att-class="{'border-danger': missingFields.includes('l10n_sa_edi_building_number')}" />
+            </div>
+            <div class="partner-detail col">
+                <label class="form-label label" for="l10n_sa_edi_plot_identification">Plot Identification</label>
+                <input class="detail form-control" id="l10n_sa_edi_plot_identification" name="l10n_sa_edi_plot_identification"
+                       t-model="changes.l10n_sa_edi_plot_identification" placeholder="Plot Identification"
+                       t-att="{'disabled': isFieldCommercialAndPartnerIsChild('l10n_sa_edi_plot_identification')}"
+                       t-att-class="{'border-danger': missingFields.includes('l10n_sa_edi_plot_identification')}" />
+            </div>
+        </xpath>
+    </t>
+</templates>

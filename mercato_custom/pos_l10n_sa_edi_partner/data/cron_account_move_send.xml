@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- POS invoices queue Send & Print (PDF + ZATCA + email) on the move; this standard
+         cron processes the queue in the background. Every POS sale also triggers it
+         immediately, the 5-minute interval is only a safety net.
+         noupdate="0" on purpose: re-applied on each module update. -->
+    <data noupdate="0">
+        <record id="account.ir_cron_account_move_send" model="ir.cron">
+            <field name="active" eval="True"/>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+        </record>
+    </data>
+</odoo>

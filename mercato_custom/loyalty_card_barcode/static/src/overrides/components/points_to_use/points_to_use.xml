@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="loyalty_card_barcode.PointsToUse">
+        <div t-if="state.isVisible" class="points-to-use-wrapper" t-att-data-visible="state.isVisible ? 'true' : 'false'">
+            <div class="points-to-use-container">
+            <div class="points-input-section">
+                <div class="points-info">
+                    <span class="available-points">
+                        <i class="fa fa-star text-warning"/> Available: <strong t-esc="displayInfo.available"/> pts
+                    </span>
+                </div>
+                
+                <div class="points-input-group">
+                    <label for="pointsToUse" class="points-label">
+                        Enter Points to Use
+                    </label>
+                    <input 
+                        t-ref="pointsInput"
+                        id="pointsToUse"
+                        type="number" 
+                        class="form-control points-input"
+                        t-att-value="state.pointsToUse"
+                        t-att-max="state.availablePoints"
+                        min="0"
+                        t-on-change="onPointsChange"
+                        placeholder="Enter points here..."
+                    />
+                    
+                    <div class="points-actions">
+                        <button 
+                            class="btn btn-primary use-all-btn"
+                            t-on-click="onUseAllPoints"
+                            t-att-disabled="state.availablePoints === 0">
+                            <i class="fa fa-check-circle"/> Use All
+                        </button>
+                        
+                        <button 
+                            class="btn btn-secondary clear-btn"
+                            t-on-click="onClearPoints"
+                            t-att-disabled="state.pointsToUse === 0">
+                            <i class="fa fa-eraser"/> Clear
+                        </button>
+                        
+                        <button 
+                            class="btn btn-success apply-points-btn"
+                            t-on-click="onApplyPoints"
+                            t-att-disabled="state.pointsToUse === 0 || state.isApplying">
+                            <i class="fa fa-check"/> Apply Points
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Close button positioned absolutely -->
+                <button 
+                    class="close-btn"
+                    t-on-click="onClose"
+                    title="Close">
+                    <i class="fa fa-times"/>
+                </button>
+
+                
+                <div class="points-summary" t-if="state.pointsToUse > 0">
+                    <div class="summary-row">
+                        <span class="summary-label">Discount:</span>
+                        <span class="summary-value text-success">
+                            -<t t-esc="displayInfo.discount"/> <t t-esc="displayInfo.currencySymbol"/>
+                        </span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Remaining:</span>
+                        <span class="summary-value">
+                            <t t-esc="displayInfo.remaining"/> pts
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Applied Points Status -->
+                <div t-if="state.appliedPoints > 0" class="applied-points-status">
+                    <i class="fa fa-check-circle text-success"/>
+                    <span class="text-success fw-bold">
+                        <t t-esc="state.appliedPoints"/> points applied to order
+                    </span>
+                </div>
+            </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

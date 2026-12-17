@@ -1,0 +1,35 @@
+<odoo>
+    <record id="res_config_settings_view_form_inherit_loyality" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.whatsapp.pos.loyality</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="whatsapp_pos.res_config_settings_view_form"/> <field name="arch" type="xml">
+            <xpath expr="//setting[@id='whatsapp_pos']/div[@class='content-group']" position="inside">
+                <div class="row mt16" id="loyality_template_id">
+                    <label for="loyality_template_id" class="col-lg-3"/>
+                    <field name="loyality_template_id"/>
+                </div>
+
+                <div class="row mt16" id="last_orders_template_id">
+                    <label for="last_orders_template_id" class="col-lg-3"/>
+                    <field name="last_orders_template_id"/>
+                </div>
+
+                <div class="row mt16" id="max_to_send">
+                    <label for="max_to_send" class="col-lg-3"/>
+                    <field name="max_to_send"/>
+                </div>
+
+                <div class="row mt16" id="rasmi_api_key">
+                    <label for="rasmi_api_key" class="col-lg-3"/>
+                    <field name="rasmi_api_key"/>
+                </div>
+
+                <div class="row mt16" id="follow_up_template_id">
+                    <label for="follow_up_template_id" class="col-lg-3"/>
+                    <field name="follow_up_template_id"/>
+                </div>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Performance: POS loads only the 3000 most relevant products at startup
+         (priority, services, most recently moved). Other products are still found
+         by search (loaded from the server) and by barcode scan (find_product_by_barcode).
+         Measured on stage_21_oct: load_pos_data 19.9s (17,728 products) -> 6.2s.
+         noupdate: change the value in Settings > Technical > System Parameters. -->
+    <data noupdate="1">
+        <record id="pos_limited_product_count" model="ir.config_parameter">
+            <field name="key">point_of_sale.limited_product_count</field>
+            <field name="value">3000</field>
+        </record>
+    </data>
+</odoo>

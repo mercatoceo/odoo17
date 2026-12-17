@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="CashOpeningPopup" t-inherit="point_of_sale.CashOpeningPopup" t-inherit-mode="extension">
+        <xpath expr="//Input" position="attributes">
+            <attribute name="isReadonly">true</attribute>
+        </xpath>
+
+        <xpath expr="//div[@t-on-click='openDetailsPopup']" position="replace">
+
+        </xpath>
+    </t>
+
+</templates>

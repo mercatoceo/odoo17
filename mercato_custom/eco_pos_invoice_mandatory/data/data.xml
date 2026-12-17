@@ -1,0 +1,16 @@
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Server Action: Invoice POS Orders Without Invoice -->
+        <record id="action_pos_order_invoice_missing" model="ir.actions.server">
+            <field name="name">Invoice POS Orders Without Invoice</field>
+            <field name="model_id" ref="point_of_sale.model_pos_order"/>
+            <field name="binding_model_id" ref="point_of_sale.model_pos_order"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">
+            action = records.action_force_invoice_orders()
+            </field>
+        </record>
+    </data>
+</odoo>

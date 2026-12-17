@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit Loyalty Card Form View -->
+    <record id="loyalty_card_view_form_barcode" model="ir.ui.view">
+        <field name="name">loyalty.card.form.barcode</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add barcode field after code field -->
+            <field name="code" position="after">
+                <field name="barcode" readonly="1"/>
+                <field name="barcode_display" widget="badge" class="fs-6"/>
+            </field>
+
+            <!-- Add button to regenerate barcode in header -->
+            <xpath expr="//field[@name='points']" position="after">
+                <button name="regenerate_barcode"
+                        type="object"
+                        string="Regenerate Barcode"
+                        class="btn-secondary"
+                        groups="base.group_system"
+                />
+
+            </xpath>
+
+            <!-- Add barcode section in notebook -->
+
+        </field>
+    </record>
+
+    <!-- Inherit Loyalty Card Tree View -->
+
+    <!-- Inherit Loyalty Card Search View -->
+
+</odoo>
